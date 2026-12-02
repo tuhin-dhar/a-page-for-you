@@ -124,11 +124,391 @@ blockquote{min-height:6.4em}
 }
 @media(prefers-reduced-motion:reduce){.bub{animation:none;opacity:.5}#water{transition:none}.glasses svg,.hb svg,blockquote{animation:none!important;transition:none}}
 </style>
+<style>
+/* LANDING a present: pink box, purple satin bow, a paper tag "For Soma". Tap: the bow unties, the lid
+   tumbles off, light and hearts rise, then the wrapping parts down the middle and the page is what was inside.
+   Light from the top left: top faces brightest, fronts mid, right sides in shade. Only transform/opacity animate. */
+:root{--gf-bg1:light-dark(#ffe2ee,#2b0a1c);--gf-bg2:light-dark(#f9d8f0,#2c0c35);--gf-bg3:light-dark(#d5b0fa,#321056);--gf-halo:light-dark(#fff8fb,#5a1846);--gf-pat1:light-dark(#f28db7,#b2387a);--gf-pat2:light-dark(#a673ec,#7b45c4);--gf-box:light-dark(#f77dac,#f36ba2);--gf-boxH:light-dark(#ffb9d3,#ffa8cb);--gf-boxS:light-dark(#dc5590,#cf4c87);--gf-boxD:light-dark(#ae2f6b,#9a2a62);--gf-top:light-dark(#ffcfe2,#ffb6d3);--gf-in:light-dark(#4a0d38,#2a0722);--gf-in2:light-dark(#8a2463,#651a4e);--gf-vio:light-dark(#8a3ed6,#9a58f0);--gf-vioH:light-dark(#b68aff,#c4a0ff);--gf-vioS:light-dark(#6424ad,#7036c4);--gf-vioD:light-dark(#3f107a,#45168a);--gf-sheen:light-dark(#f8f0ff,#faf4ff);--gf-tag:light-dark(#fffaf5,#fff3f7);--gf-tagE:light-dark(#efd6e2,#e8c8da);--gf-glow:light-dark(#fff4f9,rgb(255 214 236 / .82));--gf-shc:light-dark(#8a2d6c,#0c0210);--gf-lt:light-dark(#9a58ee,#b583ff);--gf-ltp:light-dark(#ff6fa6,#ff7fb0);--gf-vtxt:light-dark(#6a25b5,#cda8ff);--gf-pill:light-dark(#8a3ed6,#b986ff);--gf-seamc:light-dark(rgb(110 30 110 / .2),rgb(0 0 0 / .42));--gf-edge:light-dark(rgb(255 255 255 / .8),rgb(255 190 225 / .35))}
+.gift{display:none}
+.js-landing .gift{position:fixed;inset:0;z-index:2147483000;height:100vh;height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:hidden;overscroll-behavior:contain;color:var(--ink);font:17px/1.4 'Nunito',system-ui,sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html.gift-lock,html.gift-lock body{overflow:hidden}
+.gift-defs{position:absolute;width:0;height:0;overflow:hidden}
+.gift-half{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--gf-bg1) 0%,var(--gf-bg2) 56%,var(--gf-bg3) 100%)}
+.gift-l{clip-path:inset(0 calc(50% - 1px) 0 0)}
+.gift-r{clip-path:inset(0 0 0 50%)}
+.gift-paper{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.gift-halo{position:absolute;inset:0;background:radial-gradient(ellipse min(76vw,660px) min(50vh,440px) at 50% 52%,var(--gf-halo) 0%,color-mix(in srgb,var(--gf-halo) 62%,transparent) 42%,transparent 100%)}
+.gift-seam{position:absolute;top:0;bottom:0;width:56px;opacity:0}
+.gift-l .gift-seam{left:calc(50% - 55px);background:linear-gradient(90deg,transparent,var(--gf-seamc) calc(100% - 2px),var(--gf-edge) calc(100% - 2px))}
+.gift-r .gift-seam{left:50%;background:linear-gradient(270deg,transparent,var(--gf-seamc) calc(100% - 2px),var(--gf-edge) calc(100% - 2px))}
+.gift-light{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;opacity:.8;background:radial-gradient(closest-side,#fff 0 16%,var(--gf-lt) 36%,color-mix(in srgb,var(--gf-lt) 30%,transparent) 62%,transparent);animation:gf-tw var(--du,3s) ease-in-out var(--dl,0s) infinite}
+.gift-light.pk{background:radial-gradient(closest-side,#fff 0 16%,var(--gf-ltp) 36%,color-mix(in srgb,var(--gf-ltp) 30%,transparent) 62%,transparent)}
+.gift-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:600px}
+.gift-hd{margin:0;font:600 clamp(25px,6.6vw,44px)/1.08 'Fraunces',Georgia,serif;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}
+.gift-hi{display:block;margin-bottom:2px;font:600 clamp(32px,8.4vw,52px)/.95 'Caveat',cursive;letter-spacing:0;color:var(--hot)}
+.gift-btn{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:clamp(4px,1.6dvh,16px) 0 0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.2dvh,12px);border-radius:24px}
+.gift-btn:focus{outline:none}
+.gift-art{position:relative;display:block;height:46vh;height:min(46dvh,420px);max-height:420px;aspect-ratio:300/310;max-width:calc(100vw - 32px)}
+.gift-art>svg{display:block;width:100%;height:100%;overflow:visible}
+.gift-bloom{position:absolute;left:50.7%;top:45%;width:90%;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3);background:radial-gradient(closest-side,var(--gf-glow),color-mix(in srgb,var(--gf-glow) 55%,transparent) 45%,transparent)}
+.gift-cta{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 26px 12px 22px;border-radius:999px;background:linear-gradient(100deg,var(--hot),var(--gf-pill));color:var(--btxt);font:700 17px/1 'Nunito',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 12px 26px -14px var(--gf-vioS),inset 0 1.5px 0 rgb(255 255 255 / .28);transition:transform .2s ease}
+.gift-cta svg{width:18px;height:16px;fill:currentColor;flex:none;animation:gf-beat 1.5s ease-in-out infinite}
+.gift-btn:focus-visible .gift-cta{outline:3px solid var(--ink);outline-offset:4px}
+@media(hover:hover){.gift-btn:hover .gift-cta{transform:translateY(-2px)}}
+.gift-btn:active .gift-cta{transform:scale(.96)}
+.gift-bo{display:inline-flex;align-items:center;gap:8px;margin:clamp(6px,1.4dvh,14px) 0 0;font:600 clamp(25px,6vw,32px)/1 'Caveat',cursive;color:var(--gf-vtxt)}
+.gift-bo svg{width:24px;height:21px;fill:currentColor;flex:none;animation:gf-beat 1.5s ease-in-out .2s infinite}
+@media(max-height:540px) and (min-aspect-ratio:5/4){
+.gift-stage{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"btn hd" "btn bo";column-gap:clamp(16px,4vw,44px);align-items:center;max-width:860px;text-align:left}
+.gift-hd{grid-area:hd;align-self:end}
+.gift-btn{grid-area:btn;margin:0}
+.gift-bo{grid-area:bo;align-self:start;justify-self:start}
+.gift-art{height:calc(100vh - 124px);height:calc(100dvh - 124px)}
+}
+/* drawing */
+.g-hot{fill:var(--hot)}.g-vio{fill:var(--gf-vio)}.g-pk{fill:var(--gf-box)}.g-lav{fill:var(--gf-vioH)}.g-wh{fill:var(--gf-sheen)}.g-boxH{fill:var(--gf-boxH)}.g-boxD{fill:var(--gf-boxD)}
+.gf-rim{fill:none;stroke:var(--gf-boxH);stroke-width:1.6;stroke-linejoin:round}
+.gf-edgeH{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.gf-stitch{fill:none;stroke:var(--gf-sheen);stroke-width:.9;stroke-dasharray:2.6 2.4;opacity:.55}
+.gf-shine{fill:none;stroke:var(--gf-sheen);stroke-width:2;stroke-linecap:round;opacity:.5}
+.gf-shine2{fill:none;stroke:var(--gf-sheen);stroke-width:3.2;stroke-linecap:round;opacity:.8}
+.gf-soft{fill:none;stroke:var(--gf-sheen);stroke-width:9;stroke-linecap:round;opacity:.16}
+.gf-crease{fill:none;stroke:var(--gf-vioD);stroke-width:1.3;stroke-linecap:round;opacity:.55}
+.gf-string{fill:none;stroke:var(--gf-vioS);stroke-width:1.4;stroke-linecap:round}
+.gf-ring{fill:none;stroke:var(--gf-tagE);stroke-width:2.2}
+.gf-tstitch{fill:none;stroke:var(--gf-vioH);stroke-width:.9;stroke-dasharray:2.2 2.2}
+.gf-tagtx{font:600 20px 'Caveat',cursive;fill:#5b1c98}
+.gf-float,.gf-ground,.gf-jump,.gf-lid,.gf-bow,.gf-tagw,.gf-tagsw,.gf-peek,.gf-sp,.gf-sh,.gf-ll,.gf-lr,.gf-tl,.gf-tr,.gf-knot,.gf-rbB,.gf-glowin,.gf-rays,.gf-inner,.gf-body{transform-box:view-box}
+/* idle: float, an excited wiggle every 4.2s, the lid pops and a heart peeks out */
+.gf-float{animation:gf-float 4.2s ease-in-out infinite}
+.gf-ground{transform-origin:156px 298px;animation:gf-ground 4.2s ease-in-out infinite}
+.gf-jump{transform-origin:150px 298px;animation:gf-wiggle 4.2s ease-in-out infinite}
+.gf-lid,.gf-bow,.gf-tagw{transform-origin:152px 140px;animation:gf-pop 4.2s ease-in-out infinite}
+.gf-lidsh{animation:gf-shpop 4.2s ease-in-out infinite}
+.gf-peek{transform-origin:0 0;animation:gf-peek 4.2s ease-in-out infinite}
+.gf-tagsw{transform-origin:0 0;animation:gf-sway 4.2s ease-in-out infinite}
+.gf-sp{transform-origin:0 0;animation:gf-spark 3.2s ease-in-out var(--dl,0s) infinite both}
+.gf-sh{transform-origin:0 0;opacity:0}
+.gf-glowin{transform-origin:152px 156px;opacity:0}
+.gf-rays{transform-origin:152px 156px;opacity:0}
+.gf-knot{transform-origin:152px 110px}
+.gf-ll{transform-origin:148px 110px}
+.gf-lr{transform-origin:156px 110px}
+.gf-tl,.gf-tr{transform-origin:152px 116px}
+.gf-rbB,.gf-inner,.gf-body{transform-origin:150px 298px}
+@keyframes gf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes gf-ground{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.78}}
+@keyframes gf-wiggle{0%,66%,100%{transform:none}70%{transform:scale(1.045,.935)}74%{transform:translateY(-8px) rotate(-4deg) scale(.98,1.03)}78%{transform:translateY(-3px) rotate(3.5deg)}82%{transform:translateY(-1px) rotate(-2.4deg)}86%{transform:rotate(1.3deg)}90%{transform:none}}
+@keyframes gf-pop{0%,72%,100%{transform:none}76%{transform:translateY(-10px) rotate(-2.5deg)}81%{transform:translateY(-6px) rotate(1.5deg)}86%{transform:translateY(-2px)}90%{transform:none}}
+@keyframes gf-shpop{0%,72%,90%,100%{opacity:1}77%{opacity:.45}}
+@keyframes gf-peek{0%,72%{transform:translateY(0)}77%{transform:translateY(-44px) rotate(-12deg)}82%{transform:translateY(-38px) rotate(9deg)}87%{transform:translateY(-41px) rotate(-4deg)}93%,100%{transform:translateY(0)}}
+@keyframes gf-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(2.5deg)}60%{transform:rotate(-1.5deg)}70%{transform:rotate(0)}75%{transform:rotate(-12deg)}80%{transform:rotate(9deg)}85%{transform:rotate(-5deg)}90%{transform:rotate(2deg)}}
+@keyframes gf-spark{0%,50%,100%{transform:scale(0) rotate(0);opacity:0}24%{transform:scale(var(--sc,1)) rotate(40deg);opacity:1}}
+@keyframes gf-beat{0%,46%,100%{transform:scale(1)}12%{transform:scale(1.24)}24%{transform:scale(.96)}34%{transform:scale(1.14)}}
+@keyframes gf-tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+/* opening: squash, untie, lid off, light and hearts, wrapping parts (about 1.95s) */
+.gift.is-opening{cursor:default}
+.gift.is-opening .gf-jump{animation:gf-squash .52s cubic-bezier(.3,0,.3,1) both}
+.gift.is-opening .gf-ground{animation:gf-gsq .52s ease both,gf-fade .3s ease-in 1s both}
+.gift.is-opening .gf-sparks{animation:gf-fade .25s ease both}
+.gift.is-opening .gift-hd,.gift.is-opening .gift-bo{animation:gf-up .34s ease-in both}
+.gift.is-opening .gift-cta{animation:gf-down .28s ease-in both}
+.gift.is-opening .gf-bow{animation:none}
+.gift.is-opening .gf-knot{animation:gf-knot .32s ease-in .12s both}
+.gift.is-opening .gf-ll{animation:gf-ll .62s .1s both}
+.gift.is-opening .gf-lr{animation:gf-lr .62s .13s both}
+.gift.is-opening .gf-tl{animation:gf-tl .56s cubic-bezier(.5,0,.8,.6) .16s both}
+.gift.is-opening .gf-tr{animation:gf-tr .56s cubic-bezier(.5,0,.8,.6) .19s both}
+.gift.is-opening .gf-tagw{transform-origin:158px 112px;animation:gf-tagfall .62s .16s both}
+.gift.is-opening .gf-rbB{animation:gf-slip .44s cubic-bezier(.5,0,.8,.5) .22s both}
+.gift.is-opening .gf-rbL{animation:gf-fade .3s ease .2s both}
+.gift.is-opening .gf-lidsh{animation:gf-fade .3s ease .44s both}
+.gift.is-opening .gf-lid{animation:gf-lidoff .76s .42s both}
+.gift.is-opening .gf-peek{animation:gf-peekout .9s cubic-bezier(.15,.6,.35,1) .5s both}
+.gift.is-opening .gf-glowin{animation:gf-glow .5s cubic-bezier(.2,.7,.3,1) .5s both}
+.gift.is-opening .gf-rays{animation:gf-rays .6s cubic-bezier(.2,.7,.3,1) .56s both}
+.gift.is-opening .gf-sh{animation:gf-stream var(--t,.9s) cubic-bezier(.15,.6,.35,1) var(--d,.6s) both}
+.gift.is-opening .gf-inner,.gift.is-opening .gf-body{animation:gf-sink .3s ease-in 1s both}
+.gift.is-opening .gift-bloom{animation:gf-bloom .64s cubic-bezier(.2,.7,.3,1) .9s both}
+.gift.is-opening .gift-half{will-change:transform}
+.gift.is-opening .gift-l{animation:gf-partL .8s cubic-bezier(.72,0,.22,1) 1.1s both}
+.gift.is-opening .gift-r{animation:gf-partR .8s cubic-bezier(.72,0,.22,1) 1.1s both}
+.gift.is-opening .gift-seam{animation:gf-show .3s ease 1.06s both}
+@keyframes gf-squash{0%{transform:none}30%{transform:scale(1.07,.9)}58%{transform:translateY(-6px) scale(.97,1.05)}80%{transform:scale(1.01,.99)}100%{transform:none}}
+@keyframes gf-gsq{30%{transform:scale(1.07)}58%{transform:scale(.94)}}
+@keyframes gf-fade{to{opacity:0}}
+@keyframes gf-show{to{opacity:1}}
+@keyframes gf-up{to{opacity:0;transform:translateY(-8px)}}
+@keyframes gf-down{to{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes gf-knot{to{opacity:0;transform:scale(.3)}}
+@keyframes gf-ll{0%{transform:none;animation-timing-function:cubic-bezier(.3,.7,.4,1)}32%{transform:rotate(-26deg);animation-timing-function:cubic-bezier(.5,0,.85,.5)}55%{opacity:1}100%{transform:translate(-30px,118px) rotate(-100deg);opacity:0}}
+@keyframes gf-lr{0%{transform:none;animation-timing-function:cubic-bezier(.3,.7,.4,1)}32%{transform:rotate(26deg);animation-timing-function:cubic-bezier(.5,0,.85,.5)}55%{opacity:1}100%{transform:translate(30px,118px) rotate(100deg);opacity:0}}
+@keyframes gf-tl{to{transform:translate(-12px,78px) rotate(16deg);opacity:0}}
+@keyframes gf-tr{to{transform:translate(12px,80px) rotate(-14deg);opacity:0}}
+@keyframes gf-tagfall{0%{transform:none;animation-timing-function:ease-out}22%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translate(26px,120px) rotate(30deg);opacity:0}}
+@keyframes gf-slip{to{transform:scaleY(0);opacity:.2}}
+@keyframes gf-lidoff{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}30%{transform:translate(-2px,-50px) rotate(-8deg);animation-timing-function:ease-in-out}42%{transform:translate(3px,-56px) rotate(-4deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}80%{opacity:1}100%{transform:translate(178px,150px) rotate(80deg);opacity:0}}
+@keyframes gf-peekout{to{transform:translate(-34px,-300px) rotate(-20deg) scale(1.3);opacity:0}}
+@keyframes gf-glow{from{opacity:0;transform:scale(.5,.3)}to{opacity:1;transform:scale(1.1,1.3)}}
+@keyframes gf-rays{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+@keyframes gf-stream{0%{opacity:0;transform:translate(0,0) scale(.4)}10%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(var(--r))}}
+@keyframes gf-sink{to{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes gf-bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(6.5)}}
+@keyframes gf-partL{to{transform:translateX(-51%)}}
+@keyframes gf-partR{to{transform:translateX(51%)}}
+/* the page arrives as the gift inside */
+.hero h1:focus{outline:none}
+.gift-reveal .hero .top>*,.gift-reveal .hero .care{animation:gf-enter .66s cubic-bezier(.2,.75,.25,1) both}
+.gift-reveal .hero .note{animation-delay:.08s}
+.gift-reveal .hero .care{animation-delay:.16s}
+@keyframes gf-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.gift.is-fade{opacity:0;transition:opacity .3s ease}
+@media(prefers-reduced-motion:reduce){
+.gift *,.gift *::before,.gift *::after{animation:none!important;transition:none!important}
+.gift-reveal .hero .top>*,.gift-reveal .hero .care{animation:none!important}
+}
+</style>
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-h">
+  <svg class="gift-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="gf-hp" d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/>
+      <path id="gf-spk" d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/>
+      <pattern id="gf-wrap" width="84" height="84" patternUnits="userSpaceOnUse">
+        <use href="#gf-hp" transform="translate(21 22) scale(.5)" style="fill:var(--gf-pat1)"/>
+        <use href="#gf-hp" transform="translate(63 64) rotate(16) scale(.42)" style="fill:var(--gf-pat2)"/>
+        <circle cx="63" cy="21" r="1.8" style="fill:var(--gf-pat2)"/>
+        <circle cx="21" cy="63" r="1.8" style="fill:var(--gf-pat1)"/>
+      </pattern>
+      <pattern id="gf-dots" width="15" height="15" patternUnits="userSpaceOnUse"><g style="fill:var(--gf-boxH)"><circle cx="4" cy="4" r="1.5"/><circle cx="11.5" cy="11.5" r="1.5"/></g></pattern>
+      <pattern id="gf-dotsS" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="skewY(-32.7)"><g style="fill:var(--gf-boxH)"><circle cx="4" cy="4" r="1.4"/><circle cx="11.5" cy="11.5" r="1.4"/></g></pattern>
+      <pattern id="gf-dotsT" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="skewX(-58) scale(1 .6)"><g style="fill:#fff"><circle cx="4" cy="4" r="1.5"/><circle cx="11.5" cy="11.5" r="1.5"/></g></pattern>
+      <pattern id="gf-grain" width="23" height="19" patternUnits="userSpaceOnUse">
+        <g style="fill:#fff" opacity=".5"><circle cx="3" cy="4" r=".6"/><circle cx="14" cy="2" r=".5"/><circle cx="19" cy="11" r=".7"/><circle cx="8" cy="15" r=".5"/><circle cx="12" cy="10" r=".35"/></g>
+        <g style="fill:var(--gf-boxD)" opacity=".35"><circle cx="10" cy="7" r=".5"/><circle cx="21" cy="17" r=".6"/><circle cx="2" cy="12" r=".45"/><circle cx="16" cy="14" r=".4"/><circle cx="6" cy="1" r=".35"/></g>
+      </pattern>
+      <linearGradient id="gf-gFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-box)"/><stop offset="1" style="stop-color:var(--gf-boxS)"/></linearGradient>
+      <linearGradient id="gf-gFrontX" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:#fff;stop-opacity:.3"/><stop offset=".3" style="stop-color:#fff;stop-opacity:0"/><stop offset=".72" style="stop-color:var(--gf-boxD);stop-opacity:0"/><stop offset="1" style="stop-color:var(--gf-boxD);stop-opacity:.3"/></linearGradient>
+      <linearGradient id="gf-gSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-boxS)"/><stop offset="1" style="stop-color:var(--gf-boxD)"/></linearGradient>
+      <linearGradient id="gf-gTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--gf-top)"/><stop offset="1" style="stop-color:var(--gf-boxH)"/></linearGradient>
+      <linearGradient id="gf-gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-boxH)"/><stop offset=".2" style="stop-color:var(--gf-box)"/><stop offset=".82" style="stop-color:var(--gf-box)"/><stop offset="1" style="stop-color:var(--gf-boxS)"/></linearGradient>
+      <linearGradient id="gf-gLidS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-boxS)"/><stop offset="1" style="stop-color:var(--gf-boxD)"/></linearGradient>
+      <linearGradient id="gf-gRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--gf-vioS)"/><stop offset=".22" style="stop-color:var(--gf-vio)"/><stop offset=".42" style="stop-color:var(--gf-vioH)"/><stop offset=".5" style="stop-color:var(--gf-sheen)"/><stop offset=".58" style="stop-color:var(--gf-vioH)"/><stop offset=".8" style="stop-color:var(--gf-vio)"/><stop offset="1" style="stop-color:var(--gf-vioS)"/></linearGradient>
+      <linearGradient id="gf-gRibX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vioH)"/><stop offset="1" style="stop-color:var(--gf-vio)"/></linearGradient>
+      <linearGradient id="gf-gRibS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vioS)"/><stop offset="1" style="stop-color:var(--gf-vioD)"/></linearGradient>
+      <linearGradient id="gf-gLoop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vioH)"/><stop offset=".5" style="stop-color:var(--gf-vio)"/><stop offset="1" style="stop-color:var(--gf-vioS)"/></linearGradient>
+      <linearGradient id="gf-gLoopR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vio)"/><stop offset=".55" style="stop-color:var(--gf-vioS)"/><stop offset="1" style="stop-color:var(--gf-vioD)"/></linearGradient>
+      <linearGradient id="gf-gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vioD)"/><stop offset="1" style="stop-color:var(--gf-vioS)"/></linearGradient>
+      <linearGradient id="gf-gTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-vioS)"/><stop offset=".1" style="stop-color:var(--gf-vioD)"/><stop offset=".17" style="stop-color:var(--gf-vioH)"/><stop offset=".42" style="stop-color:var(--gf-vio)"/><stop offset="1" style="stop-color:var(--gf-vioS)"/></linearGradient>
+      <linearGradient id="gf-gKnot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gf-vioH)"/><stop offset=".55" style="stop-color:var(--gf-vio)"/><stop offset="1" style="stop-color:var(--gf-vioS)"/></linearGradient>
+      <linearGradient id="gf-gInt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-in2)"/><stop offset="1" style="stop-color:var(--gf-in)"/></linearGradient>
+      <linearGradient id="gf-gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-boxD);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--gf-boxD);stop-opacity:0"/></linearGradient>
+      <linearGradient id="gf-gTag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gf-tag)"/><stop offset=".7" style="stop-color:var(--gf-tag)"/><stop offset="1" style="stop-color:var(--gf-tagE)"/></linearGradient>
+      <linearGradient id="gf-gRay" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--gf-glow);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--gf-glow);stop-opacity:0"/></linearGradient>
+      <radialGradient id="gf-gGlow"><stop offset="0" style="stop-color:var(--gf-glow)"/><stop offset=".5" style="stop-color:var(--gf-glow);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--gf-glow);stop-opacity:0"/></radialGradient>
+      <radialGradient id="gf-gGround"><stop offset="0" style="stop-color:var(--gf-shc);stop-opacity:.34"/><stop offset=".6" style="stop-color:var(--gf-shc);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--gf-shc);stop-opacity:0"/></radialGradient>
+    </defs>
+  </svg>
+  <div class="gift-half gift-l" aria-hidden="true"><svg class="gift-paper" focusable="false"><rect width="100%" height="100%" fill="url(#gf-wrap)"/></svg><i class="gift-halo"></i><i class="gift-seam"></i></div>
+  <div class="gift-half gift-r" aria-hidden="true"><svg class="gift-paper" focusable="false"><rect width="100%" height="100%" fill="url(#gf-wrap)"/></svg><i class="gift-halo"></i><i class="gift-seam"></i></div>
+  <div class="gift-stage">
+    <p class="gift-hd" id="gift-h"><span class="gift-hi">Baby</span> I made something for you.</p>
+    <button type="button" class="gift-btn" id="gift-btn" aria-label="Open it, a present for Soma">
+      <span class="gift-art">
+        <svg viewBox="0 10 300 310" aria-hidden="true" focusable="false">
+          <g class="gf-sparks">
+            <g transform="translate(36 92)"><use href="#gf-spk" class="gf-sp g-vio" style="--dl:.2s"/></g>
+            <g transform="translate(266 70)"><use href="#gf-spk" class="gf-sp g-hot" style="--dl:1.1s;--sc:.8"/></g>
+            <g transform="translate(24 214)"><use href="#gf-spk" class="gf-sp g-hot" style="--dl:1.9s;--sc:.6"/></g>
+            <g transform="translate(286 236)"><use href="#gf-spk" class="gf-sp g-vio" style="--dl:.7s;--sc:.65"/></g>
+            <g transform="translate(236 30)"><use href="#gf-spk" class="gf-sp g-lav" style="--dl:2.4s;--sc:.55"/></g>
+            <g transform="translate(74 36)"><use href="#gf-spk" class="gf-sp g-hot" style="--dl:1.5s;--sc:.5"/></g>
+          </g>
+          <ellipse class="gf-ground" cx="156" cy="298" rx="122" ry="13" fill="url(#gf-gGround)"/>
+          <g class="gf-float">
+            <g class="gf-jump">
+              <g class="gf-inner">
+                <path d="M50 158L78 140H250L222 158Z" fill="url(#gf-gInt)"/>
+                <ellipse class="gf-glowin" cx="152" cy="150" rx="100" ry="46" fill="url(#gf-gGlow)"/>
+                <g class="gf-rays" fill="url(#gf-gRay)">
+                  <path d="M112 156H132L98 14H58Z"/>
+                  <path d="M142 156H164L180-6H126Z"/>
+                  <path d="M174 156H194L250 20H210Z"/>
+                </g>
+              </g>
+              <g class="gf-stream">
+                <g transform="translate(120 178)"><use href="#gf-hp" class="gf-sh g-hot" style="--x:-46px;--y:-330px;--s:1.3;--r:-24deg;--d:.58s;--t:.95s"/></g>
+                <g transform="translate(150 178)"><use href="#gf-hp" class="gf-sh g-vio" style="--x:8px;--y:-400px;--s:1.7;--r:8deg;--d:.62s;--t:1.05s"/></g>
+                <g transform="translate(186 178)"><use href="#gf-hp" class="gf-sh g-pk" style="--x:52px;--y:-350px;--s:1.2;--r:26deg;--d:.66s;--t:.9s"/></g>
+                <g transform="translate(136 178)"><use href="#gf-hp" class="gf-sh g-lav" style="--x:-20px;--y:-300px;--s:.9;--r:-12deg;--d:.72s;--t:.85s"/></g>
+                <g transform="translate(170 178)"><use href="#gf-hp" class="gf-sh g-hot" style="--x:24px;--y:-380px;--s:1.1;--r:14deg;--d:.76s;--t:1s"/></g>
+                <g transform="translate(104 178)"><use href="#gf-hp" class="gf-sh g-vio" style="--x:-70px;--y:-280px;--s:1;--r:-30deg;--d:.8s;--t:.9s"/></g>
+                <g transform="translate(200 178)"><use href="#gf-hp" class="gf-sh g-hot" style="--x:74px;--y:-300px;--s:.9;--r:32deg;--d:.84s;--t:.88s"/></g>
+                <g transform="translate(160 178)"><use href="#gf-hp" class="gf-sh g-pk" style="--x:-6px;--y:-420px;--s:1.4;--r:-6deg;--d:.86s;--t:1.02s"/></g>
+                <g transform="translate(126 178)"><use href="#gf-hp" class="gf-sh g-vio" style="--x:-38px;--y:-360px;--s:1.2;--r:-18deg;--d:.92s;--t:.95s"/></g>
+                <g transform="translate(178 178)"><use href="#gf-hp" class="gf-sh g-lav" style="--x:40px;--y:-340px;--s:1;--r:20deg;--d:.96s;--t:.9s"/></g>
+                <g transform="translate(144 178)"><use href="#gf-hp" class="gf-sh g-hot" style="--x:-14px;--y:-310px;--s:.8;--r:-8deg;--d:1s;--t:.85s"/></g>
+                <g transform="translate(192 178)"><use href="#gf-hp" class="gf-sh g-vio" style="--x:60px;--y:-380px;--s:1.25;--r:22deg;--d:1.04s;--t:.86s"/></g>
+                <g transform="translate(114 178)"><use href="#gf-hp" class="gf-sh g-pk" style="--x:-56px;--y:-340px;--s:1.1;--r:-22deg;--d:1.06s;--t:.84s"/></g>
+                <g transform="translate(166 178)"><use href="#gf-hp" class="gf-sh g-wh" style="--x:12px;--y:-300px;--s:.9;--r:10deg;--d:1.1s;--t:.8s"/></g>
+              </g>
+              <g transform="translate(66 138)"><g class="gf-peek"><use href="#gf-hp" class="g-hot" transform="scale(1.25)"/><ellipse cx="-6" cy="-6" rx="2.6" ry="1.6" transform="rotate(-35 -6 -6)" fill="#fff" opacity=".7"/></g></g>
+              <g class="gf-body">
+                <path d="M222 158L250 140V280L222 298Z" fill="url(#gf-gSide)"/>
+                <path d="M222 158L250 140V280L222 298Z" fill="url(#gf-dotsS)" opacity=".3"/>
+                <path d="M222 158L250 140V280L222 298Z" fill="url(#gf-grain)" opacity=".6"/>
+                <path d="M50 158H222V298H50Z" fill="url(#gf-gFront)"/>
+                <path d="M50 158H222V298H50Z" fill="url(#gf-dots)" opacity=".6"/>
+                <path d="M50 158H222V298H50Z" fill="url(#gf-grain)"/>
+                <path d="M50 158H222V298H50Z" fill="url(#gf-gFrontX)"/>
+                <rect x="53" y="164" width="3.5" height="128" rx="1.75" class="g-boxH" opacity=".75"/>
+                <path d="M50 292H222L250 274V280L222 298H50Z" class="g-boxD" opacity=".3"/>
+                <path d="M222 158V298" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
+                <path d="M50 158H222L250 140" class="gf-rim"/>
+                <g class="gf-rbB">
+                  <path d="M233 150.9L239 147.1V287.1L233 290.9Z" fill="url(#gf-gRibS)"/>
+                  <rect x="124" y="158" width="24" height="140" fill="url(#gf-gRib)"/>
+                  <path d="M126.6 160V296M145.4 160V296" class="gf-stitch"/>
+                </g>
+                <g class="gf-lidsh">
+                  <path d="M50 160H222V180H50Z" fill="url(#gf-gShade)"/>
+                  <path d="M222 162H229L250 149V163L229 176H222Z" fill="url(#gf-gShade)"/>
+                </g>
+              </g>
+              <g class="gf-lid">
+                <path d="M229 124L261 104V142L229 162Z" fill="url(#gf-gLidS)"/>
+                <path d="M229 124L261 104V142L229 162Z" fill="url(#gf-grain)" opacity=".6"/>
+                <path d="M43 124H229L261 104H75Z" fill="url(#gf-gTop)"/>
+                <path d="M43 124H229L261 104H75Z" fill="url(#gf-dotsT)" opacity=".45"/>
+                <path d="M43 124H229V162H43Z" fill="url(#gf-gLid)"/>
+                <path d="M43 124H229V162H43Z" fill="url(#gf-dots)" opacity=".6"/>
+                <path d="M43 124H229V162H43Z" fill="url(#gf-grain)"/>
+                <path d="M43 124H229V162H43Z" fill="url(#gf-gFrontX)"/>
+                <g class="gf-rbL">
+                  <path d="M241.2 116.4L248.8 111.6V149.6L241.2 154.4Z" fill="url(#gf-gRibS)"/>
+                  <path d="M55.2 116.4H241.2L248.8 111.6H62.8Z" fill="url(#gf-gRibX)"/>
+                  <path d="M124 124H148L180 104H156Z" fill="url(#gf-gRibX)"/>
+                  <path d="M136 124L168 104" class="gf-shine"/>
+                  <rect x="124" y="124" width="24" height="38" fill="url(#gf-gRib)"/>
+                  <path d="M126.6 126V160M145.4 126V160" class="gf-stitch"/>
+                </g>
+                <path d="M43 124H229L261 104" class="gf-edgeH"/>
+              </g>
+              <g class="gf-bow">
+                <g class="gf-tl">
+                  <path d="M146 116C140 134 128 158 114 184L123 177L129 188C140 160 150 136 158 117Z" fill="url(#gf-gTail)"/>
+                  <path d="M151 122C145 140 137 158 126 178" class="gf-shine"/>
+                </g>
+                <g class="gf-tr">
+                  <path d="M148 117C156 137 168 160 178 186L185 177L194 183C185 157 173 133 160 116Z" fill="url(#gf-gTail)"/>
+                  <path d="M155 123C162 141 171 160 181 178" class="gf-shine"/>
+                </g>
+                <g class="gf-ll">
+                  <path d="M148 108C130 98 112 70 96 72C80 74 80 104 100 111C116 116 134 114 148 113Z" fill="url(#gf-gLoop)"/>
+                  <path d="M146 109C132 104 114 90 104 90C96 92 100 104 112 108C124 111 136 111 146 111Z" fill="url(#gf-gIn)"/>
+                  <path d="M97 80C110 76 128 90 142 103" class="gf-soft"/>
+                  <path d="M99 78C112 76 128 90 142 103" class="gf-shine2"/>
+                  <path d="M101 111C117 116 134 114 147 113" fill="none" stroke="var(--gf-vioD)" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+                </g>
+                <g class="gf-lr">
+                  <g transform="translate(304 0) scale(-1 1) rotate(-3 152 108)">
+                    <path d="M148 108C130 98 112 70 96 72C80 74 80 104 100 111C116 116 134 114 148 113Z" fill="url(#gf-gLoopR)"/>
+                    <path d="M146 109C132 104 114 90 104 90C96 92 100 104 112 108C124 111 136 111 146 111Z" fill="url(#gf-gIn)"/>
+                    <path d="M99 78C112 76 128 90 142 103" class="gf-shine2" style="opacity:.5"/>
+                    <path d="M101 111C117 116 134 114 147 113" fill="none" stroke="var(--gf-vioD)" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+                  </g>
+                </g>
+                <g class="gf-knot">
+                  <path d="M141 101Q152 95 163 101L161 119Q152 123 143 119Z" fill="url(#gf-gKnot)"/>
+                  <path d="M146.5 103Q149.5 110 146.5 117M157.5 103Q154.5 110 157.5 117" class="gf-crease"/>
+                  <path d="M145 101.6Q152 98.2 159 101.6" class="gf-shine"/>
+                </g>
+              </g>
+              <g class="gf-tagw">
+                <path d="M160 112C180 118 196 148 206 177" class="gf-string"/>
+                <g transform="translate(206 178) rotate(9)">
+                  <g class="gf-tagsw">
+                    <path d="M2-13H87Q93-13 93-7V13Q93 19 87 19H2L-8 9V-3Z" class="g-boxD" opacity=".22"/>
+                    <path fill-rule="evenodd" d="M-1-16H84Q90-16 90-10V10Q90 16 84 16H-1L-11 6V-6ZM3 0A3 3 0 1 0-3 0A3 3 0 1 0 3 0Z" fill="url(#gf-gTag)"/>
+                    <path fill-rule="evenodd" d="M-1-16H84Q90-16 90-10V10Q90 16 84 16H-1L-11 6V-6ZM3 0A3 3 0 1 0-3 0A3 3 0 1 0 3 0Z" fill="url(#gf-grain)" opacity=".7"/>
+                    <circle r="5.4" class="gf-ring"/>
+                    <path d="M11-12.5H83Q86.5-12.5 86.5-9V9Q86.5 12.5 83 12.5H11" class="gf-tstitch"/>
+                    <text x="49" y="6.5" text-anchor="middle" class="gf-tagtx">For Soma</text>
+                    <path d="M0 0C-3-6-5-11-3-17" class="gf-string"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="gift-bloom"></span>
+      </span>
+      <span class="gift-cta"><svg viewBox="-13 -13 26 23" aria-hidden="true" focusable="false"><path d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/></svg>Open it</span>
+    </button>
+    <p class="gift-bo"><svg viewBox="-13 -13 26 23" aria-hidden="true" focusable="false"><path d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/></svg>I purple you</p>
+  </div>
+</div>
+<script>
+{
+const de=document.documentElement;
+let ov=null;
+const bail=()=>{
+  try{de.classList.remove('js-landing','gift-lock','gift-reveal')}catch(e){}
+  try{const o=ov||document.getElementById('gift');if(o){o.hidden=true;o.remove()}}catch(e){}
+};
+try{
+  ov=document.getElementById('gift');
+  const btn=document.getElementById('gift-btn');
+  if(!ov||!btn)throw new Error('landing markup missing');
+  de.classList.add('js-landing','gift-lock');
+
+  const L=ov.querySelector('.gift-l'),R=ov.querySelector('.gift-r');
+  if(L&&R){
+    let s=20;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+    const n=(window.innerWidth||400)<640?26:42;
+    for(let i=0;i<n;i++){
+      let x=2+rnd()*96;if(x>47.5&&x<52.5)x+=x<50?-5:5;
+      const y=64+Math.sqrt(rnd())*34;
+      const el=document.createElement('i');
+      el.className='gift-light'+(rnd()<.26?' pk':'');
+      el.style.cssText='left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;--z:'+(6+(y-64)/34*13).toFixed(1)+'px;--dl:'+(-rnd()*4).toFixed(2)+'s;--du:'+(2.4+rnd()*2.6).toFixed(2)+'s';
+      (x<50?L:R).appendChild(el);
+    }
+  }
+
+  const mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  let opened=false,done=false;
+  const finish=()=>{
+    if(done)return;done=true;
+    try{
+      ov.hidden=true;ov.remove();
+      de.classList.remove('gift-lock','js-landing');
+      setTimeout(()=>{try{de.classList.remove('gift-reveal')}catch(e){}},400);
+      const h=document.querySelector('.hero h1')||document.querySelector('h1');
+      if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+    }catch(e){bail()}
+  };
+  const open=()=>{
+    if(opened)return;opened=true;
+    try{
+      ov.setAttribute('aria-busy','true');
+      if(mq&&mq.matches){ov.classList.add('is-fade');setTimeout(finish,320);return}
+      ov.classList.add('is-opening');
+      setTimeout(()=>{try{de.classList.add('gift-reveal')}catch(e){}},1100);
+      setTimeout(finish,1960);
+    }catch(e){bail()}
+  };
+  btn.addEventListener('click',open);
+  ov.addEventListener('click',open);
+  ov.addEventListener('keydown',e=>{if(e.key==='Tab'&&!opened){e.preventDefault();btn.focus({preventScroll:true})}});
+  btn.focus({preventScroll:true});
+}catch(e){bail()}
+}
+</script>
 
 <section class="band hero">
   <div class="wrap">
     <div class="top">
-      <h1>My Queen, I love you so much.</h1>
+      <h1 tabindex="-1">My Queen, I love you so much.</h1>
       <p class="note"><span id="greet">Baby good afternoon.</span> I hope you're not very stressed right now. I made this little page to serve one purpose: to make sure you're reminded that you're the most beautiful woman I have ever laid my eyes on, that I care about you so much, and that no matter what happens, my feelings will never change and I will always try to be a better person for you.</p>
     </div>
 
