@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a0b1a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="A Page For You">
+<meta property="og:description" content="Just for you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 23'%3E%3Cpath fill='%23e2306c' d='M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>A Page For You</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender: a soft make-up note after an off day
+   IDEA a care package left on her desk: a pink tumbler, a jar of chia pudding, a handwritten list
+   PICTURE a big pink tumbler that fills as she taps each glass, heart bubbles rising, chia jar beside it
+   COLOUR blush ground, raspberry ink, hot pink accent, rose support; wine at night
+   TYPE Fraunces display + Nunito text, Caveat for the signature
+   LAYOUT laptop: title left, note right, then one card with tumbler left and list right; phone: title, note, tumbler, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffe0ea,#2a0b1a);--ink:light-dark(#4b0c27,#ffe6ef);--soft:light-dark(#86345a,#f2b6cb);--card:light-dark(#fff6f9,#3b1427);--rose:light-dark(#f6a6c1,#86345e);--hot:light-dark(#d4245f,#ff6f9f);--btxt:light-dark(#fff,#2a0b1a);--line:light-dark(#f2b9cd,#5e2342);--water:light-dark(#ff97b9,#ff7aa6);--band:light-dark(#ffc9da,#3a0f24);--purple:light-dark(#7d3cc8,#c59bff);--lav:light-dark(#e6d3ff,#2d1442)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,sans-serif;overflow-x:clip}
+button,.item,blockquote{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:grid;gap:16px 56px;align-items:end}
+h1{font:600 clamp(38px,5.4vw,62px)/1.04 'Fraunces',Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.note{margin:0;max-width:34em}
+.care{margin-top:clamp(24px,4vw,44px);display:grid;gap:24px 40px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,36px)}
+.cup{display:flex;flex-direction:column}
+.fig{position:relative;min-height:340px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sh{fill:var(--rose);opacity:.55}
+.glass{fill:color-mix(in srgb,var(--card) 70%,transparent);stroke:var(--rose);stroke-width:3}
+.wv{fill:var(--water);opacity:.92}
+.bub{fill:#fff;opacity:0;animation:rise var(--d) linear infinite;animation-delay:var(--l)}
+.hl{stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:.6;fill:none}
+.stk{fill:var(--hot);stroke:#fff;stroke-width:1.1}
+.lid{fill:var(--hot)}
+.r{fill:var(--rose)}
+.hot{fill:var(--hot)}
+.pu{fill:var(--purple)}
+.straw{stroke:var(--rose);stroke-width:12;stroke-linecap:round}
+.stripe{stroke:#fff;stroke-width:12;stroke-dasharray:5 9;opacity:.75}
+.pud{fill:#fde9ef}
+.seed{fill:#3a1a26}
+.spoon{stroke:var(--soft);stroke-width:7;stroke-linecap:round}
+#ticks line{stroke:var(--rose);stroke-width:3;stroke-linecap:round}
+#water{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-240px);opacity:0}}
+.glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:420px;width:100%;margin:6px auto 0}
+.glasses button{aspect-ratio:1;border:0;background:none;padding:5px;cursor:pointer;border-radius:12px;color:var(--hot)}
+.glasses svg,.hb svg{width:100%;height:100%;fill:transparent;stroke:var(--hot);stroke-width:1.6;transition:fill .2s,transform .2s}
+.glasses button[aria-pressed=true] svg{fill:var(--hot);animation:pop .35s}
+.glasses button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.count{text-align:center;margin:10px 0 0;font-size:16px;color:var(--soft)}
+.count b{font:600 30px/1 'Fraunces',Georgia,serif;color:var(--ink);margin-right:4px}
+.count span{display:block}
+h2{font:600 clamp(26px,3vw,32px)/1.12 'Fraunces',Georgia,serif;letter-spacing:-.01em;margin:0}
+.sub{color:var(--soft);margin:4px 0 12px;font-size:16px}
+.item{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;position:relative}
+.item input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.hb{width:32px;height:32px;border-radius:8px;margin-top:2px}
+.item input:checked+.hb svg{fill:var(--hot);animation:pop .35s}
+.item input:focus-visible+.hb{outline:2px solid var(--hot);outline-offset:3px}
+.item b{display:block;font-weight:700}
+.item small{display:block;color:var(--soft);font-size:15px;line-height:1.45}
+.item input:checked~.t b{text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px}
+@keyframes pop{50%{transform:scale(1.3)}}
+.done{background:linear-gradient(100deg,var(--hot),var(--purple));color:var(--btxt);border-radius:16px;padding:12px 16px;font-weight:700;text-align:center;margin-top:8px}
+.reasons{background:linear-gradient(115deg,var(--band) 0%,var(--band) 35%,var(--lav) 100%)}
+.rgrid{display:grid;gap:20px 56px;align-items:start}
+blockquote{margin:0;font:italic 500 clamp(24px,3.2vw,36px)/1.25 'Fraunces',Georgia,serif;letter-spacing:-.01em;min-height:3.75em;transition:opacity .25s;cursor:pointer;user-select:none;-webkit-user-select:none}
+blockquote.fade{opacity:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+.btn{font:700 16px 'Nunito',sans-serif;background:linear-gradient(100deg,var(--hot),var(--purple));color:var(--btxt);border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+@media(hover:hover){.glasses button:hover svg{transform:scale(1.12)}.btn:hover{filter:brightness(1.08)}}
+.glasses button:active svg,.btn:active{transform:scale(.94)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.qn{color:var(--soft);font-size:15px;white-space:nowrap}
+.sign{font:600 clamp(30px,3.6vw,40px)/1.15 'Caveat',cursive;margin:28px 0 0;color:var(--hot)}
+.borahae{display:flex;align-items:center;gap:10px;font:600 clamp(28px,3.2vw,36px)/1.15 'Caveat',cursive;color:var(--purple);margin:6px 0 0}
+.borahae svg{width:30px;height:27px;fill:var(--purple);flex:none}
+footer{font-size:14px;color:var(--soft);text-align:center}
+footer.band{padding-bottom:calc(clamp(28px,4vw,64px) + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){.top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.rgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}}
+@media(min-width:760px){.care{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+@media(max-width:600px){
+.band{padding-block:26px}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+h1{font-size:clamp(32px,10.5vw,46px);line-height:1.06}
+.top{gap:12px}
+.care{margin-top:20px;gap:14px;border-radius:22px;padding:14px 14px 10px}
+.fig{min-height:240px}
+.glasses{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;max-width:272px}
+.glasses button{aspect-ratio:auto;height:50px;padding:7px}
+.count{margin-top:6px}
+.count b{font-size:26px}
+.list{border-top:1px solid var(--line);padding-top:16px}
+.item{grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0}
+.hb{width:30px;height:30px}
+.item small{font-size:15px}
+.rgrid{gap:6px}
+blockquote{font-size:24px;min-height:5.4em}
+.row{flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}
+.btn{justify-content:center;min-height:52px;font-size:17px}
+.qn{text-align:center}
+.sign{font-size:30px;margin-top:22px}
+.borahae{font-size:28px}
+}
+@media(max-width:360px){
+.glasses{gap:4px 6px}
+.item small{font-size:14px}
+blockquote{min-height:6.4em}
+}
+@media(prefers-reduced-motion:reduce){.bub{animation:none;opacity:.5}#water{transition:none}.glasses svg,.hb svg,blockquote{animation:none!important;transition:none}}
+</style>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <h1>My Queen, I love you so much.</h1>
+      <p class="note"><span id="greet">Baby good afternoon.</span> I hope you're not very stressed right now. I made this little page to serve one purpose: to make sure you're reminded that you're the most beautiful woman I have ever laid my eyes on, that I care about you so much, and that no matter what happens, my feelings will never change and I will always try to be a better person for you.</p>
+    </div>
+
+    <div class="care">
+      <div class="cup">
+        <div class="fig">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A pink tumbler that fills up as you drink, next to a jar of chia pudding">
+            <defs>
+              <path id="hp" d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/>
+              <clipPath id="cc"><path d="M124 84L256 84L243 336Q242 346 232 346L148 346Q138 346 137 336Z"/></clipPath>
+              <clipPath id="jc"><rect x="286" y="262" width="72" height="84" rx="12"/></clipPath>
+            </defs>
+            <ellipse cx="190" cy="356" rx="84" ry="8" class="sh"/>
+            <ellipse cx="322" cy="356" rx="50" ry="6" class="sh"/>
+            <use href="#hp" transform="translate(60 132) scale(1.6)" class="r"/>
+            <use href="#hp" transform="translate(88 200) scale(.9)" class="pu" opacity=".7"/>
+            <use href="#hp" transform="translate(52 270) scale(1.1)" class="r"/>
+            <use href="#hp" transform="translate(330 150) scale(1.2)" class="r"/>
+            <use href="#hp" transform="translate(366 104) scale(.75)" class="pu" opacity=".7"/>
+            <path d="M120 80L260 80L246 338Q245 350 233 350L147 350Q135 350 134 338Z" class="glass"/>
+            <g clip-path="url(#cc)">
+              <g id="water" style="transform:translateY(356px)">
+                <path class="wv" d="M90 0Q105-9 120 0T150 0T180 0T210 0T240 0T270 0T300 0V300H90Z"/>
+                <g class="bub" style="--d:5s;--l:0s"><use href="#hp" transform="translate(160 250) scale(.55)"/></g>
+                <g class="bub" style="--d:6.5s;--l:1.2s"><use href="#hp" transform="translate(212 262) scale(.7)"/></g>
+                <g class="bub" style="--d:4.6s;--l:2.4s"><use href="#hp" transform="translate(186 240) scale(.45)"/></g>
+                <g class="bub" style="--d:5.8s;--l:3.1s"><use href="#hp" transform="translate(228 248) scale(.5)"/></g>
+                <g class="bub" style="--d:6s;--l:.6s"><use href="#hp" transform="translate(146 266) scale(.6)"/></g>
+              </g>
+            </g>
+            <g id="ticks"></g>
+            <path d="M138 104L150 328" class="hl"/>
+            <use href="#hp" transform="translate(190 222) scale(2.6)" class="stk"/>
+            <line x1="204" y1="62" x2="228" y2="10" class="straw"/>
+            <line x1="204" y1="62" x2="228" y2="10" class="stripe"/>
+            <rect x="122" y="54" width="136" height="12" rx="6" class="r"/>
+            <rect x="112" y="62" width="156" height="24" rx="10" class="lid"/>
+            <rect x="282" y="250" width="80" height="100" rx="16" class="glass"/>
+            <g clip-path="url(#jc)"><rect x="286" y="268" width="72" height="80" class="pud"/><g id="seeds"></g></g>
+            <rect x="278" y="242" width="88" height="14" rx="7" class="r"/>
+            <use href="#hp" transform="translate(306 266) scale(.95)" class="hot"/>
+            <line x1="334" y1="300" x2="366" y2="200" class="spoon"/>
+          </svg>
+        </div>
+        <div class="glasses" id="glasses" aria-label="Glasses of water today"></div>
+        <p class="count"><b id="wn">0</b>of 8 glasses<span id="wh">Tap a heart every time you finish one.</span></p>
+      </div>
+
+      <div class="list">
+        <h2>Daily to-do</h2>
+        <p class="sub"><span id="cn">0</span> of 5 done. Tick them off as you go.</p>
+        <div id="items"></div>
+        <div class="done" id="done" hidden>Every glass and every box. I'm so proud of you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band reasons">
+  <div class="wrap rgrid">
+    <div>
+      <h2>Things I want you to know</h2>
+      <p class="sub">Tap the words for another whenever you need one.</p>
+    </div>
+    <div>
+      <blockquote id="q">You're beautiful. Every single moment baby right from when you wake to when you sleep.</blockquote>
+      <div class="row">
+        <button class="btn" id="nx" type="button"><svg viewBox="-13 -13 26 23" aria-hidden="true"><path d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/></svg>Tell me another</button>
+        <span class="qn" id="qn">1 of 7</span>
+      </div>
+      <p class="sign">Even on our off days, I'm on your team. Always yours.</p>
+      <p class="borahae"><svg viewBox="-13 -13 26 23" aria-hidden="true"><path d="M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z"/></svg>I purple you Baby.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">Day 1 of a page that changes every day. Pink, purple and hearts today, something new tomorrow.</footer>
+
+<script>
+{
+const H='M0 8C-12 0-11-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C11-11 12 0 0 8Z';
+const heart=`<svg viewBox="-13 -13 26 23" aria-hidden="true"><path d="${H}"/></svg>`;
+const ITEMS=[
+  ['goddess','Remember that you are a goddess','Also not up for debate.'],
+  ['queen','Remember that you are the queen of the whole Northeast','Official title. No arguments.'],
+  ['chia','Have your chia seeds','This is really going to help your tummy baby.'],
+  ['eat',"Don't go hungry because of work",'Soma Laishram is the priority always, not anything else.'],
+  ['warm','Stay hydrated and warm','You need to stay healthy baby.']
+];
+const LINES=[
+  "You're beautiful. Every single moment baby right from when you wake to when you sleep.",
+  "Your one single smile gives me happiness for an entire day.",
+  "Baby you're the first and last thought in my mind every day.",
+  "You make everything that's supposed to be ordinary so much more special.",
+  "You are the most hardworking person I have seen. You motivate me so much baby and I am so proud of you.",
+  "Lastly, I love you, on our good days and even more on our bad days."
+];
+const d=new Date();
+let ymd=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),h=d.getHours();
+try{ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(d);h=+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',hourCycle:'h23'}).format(d)%24}catch(e){}
+const K='pinkday-'+ymd;
+const [yy,mm,dd]=ymd.split('-').map(Number);
+const fly=Math.round((Date.UTC(2026,11,10)-Date.UTC(yy,mm-1,dd))/864e5);
+if(fly>=0)LINES.splice(2,0,"WAIT!!! You're flying to Kuala Lumpur "+(fly>1?'in '+fly+' days':fly===1?'tomorrow':'today')+'!!! Oh my GODDDD baby!!!');
+const bdYear=(mm===1&&dd<=5)?yy:yy+1;
+const bd=Math.round((Date.UTC(bdYear,0,5)-Date.UTC(yy,mm-1,dd))/864e5);
+LINES.splice(fly>=0?3:2,0,bd===0?"Baby!!! It's your birthday TODAY!!! Happy birthday, my Queen!!!":bd===1?'Baby!!! Your birthday is TOMORROW!!!':'Baby!!! Your birthday is just '+bd+' days away!!!');
+let st={w:0,c:{}};
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&typeof v.w==='number')st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+
+document.getElementById('greet').textContent='Baby good '+(h<12?'morning.':h<17?'afternoon.':'evening.');
+
+const ticks=[];
+for(let i=1;i<8;i++){const y=356-i/8*268,x=260-(y-80)*14/258;ticks.push(`<line x1="${(x-17).toFixed(1)}" y1="${y}" x2="${(x-7).toFixed(1)}" y2="${y}"/>`)}
+document.getElementById('ticks').innerHTML=ticks.join('');
+
+let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const seeds=[];
+for(let i=0;i<48;i++)seeds.push(`<circle class="seed" cx="${(290+rnd()*64).toFixed(1)}" cy="${(274+rnd()*68).toFixed(1)}" r="${(1.3+rnd()*1).toFixed(2)}"/>`);
+document.getElementById('seeds').innerHTML=seeds.join('');
+
+const gl=document.getElementById('glasses');
+gl.innerHTML=Array.from({length:8},(_,i)=>`<button type="button" data-i="${i+1}" aria-label="Glass ${i+1}" aria-pressed="false">${heart}</button>`).join('');
+gl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;st.w=st.w===i?i-1:i;save();render()});
+
+const it=document.getElementById('items');
+it.innerHTML=ITEMS.map(([id,t,sub])=>`<label class="item"><input type="checkbox" id="c-${id}" data-id="${id}"><span class="hb">${heart}</span><span class="t"><b>${t}</b><small>${sub}</small></span></label>`).join('');
+it.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;st.c[c.dataset.id]=c.checked;save();render()});
+
+const water=document.getElementById('water');
+function render(){
+  water.style.transform=`translateY(${356-st.w/8*268}px)`;
+  gl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=st.w));
+  document.getElementById('wn').textContent=st.w;
+  document.getElementById('wh').textContent=st.w===0?'Tap a heart every time you finish one.':st.w<4?'Good start. Keep going.':st.w<8?'Look at you go.':'Fully hydrated. I love that for you.';
+  let n=0;
+  ITEMS.forEach(([id])=>{const c=document.getElementById('c-'+id);c.checked=!!st.c[id];if(c.checked)n++});
+  document.getElementById('cn').textContent=n;
+  document.getElementById('done').hidden=!(n===ITEMS.length&&st.w===8);
+}
+render();
+
+let qi=0;
+const q=document.getElementById('q'),qn=document.getElementById('qn');
+qn.textContent='1 of '+LINES.length;
+let busy=false;
+const nextLine=()=>{
+  if(busy)return;busy=true;
+  qi=(qi+1)%LINES.length;
+  q.classList.add('fade');
+  setTimeout(()=>{q.textContent=LINES[qi];qn.textContent=(qi+1)+' of '+LINES.length;q.classList.remove('fade');busy=false},220);
+};
+document.getElementById('nx').addEventListener('click',nextLine);
+q.addEventListener('click',nextLine);
+}
+</script>
+
+</html>
